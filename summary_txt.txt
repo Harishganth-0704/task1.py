@@ -1,0 +1,6 @@
+\Stock Portfolio Summary
+AAPL: 10 shares × $180 = $1800
+TSLA: 5 shares × $250 = $1250
+GOOGL: 8 shares × $130 = $1040
+
+Total Investment Value: $4090
