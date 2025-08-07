@@ -1,6 +1,46 @@
-\Stock Portfolio Summary
-AAPL: 10 shares × $180 = $1800
-TSLA: 5 shares × $250 = $1250
-GOOGL: 8 shares × $130 = $1040
+stock_prices = {"AAPL": 180, "TSLA": 250, "GOOGL": 130, "AMZN": 140, "MSFT": 320}
+portfolio = {}
+total_value = 0
 
-Total Investment Value: $4090
+print("📈 Stock Portfolio Tracker 📊")
+print("Available stocks:", ", ".join(stock_prices.keys()))
+
+while True:
+    stock = input("Enter stock symbol (or 'done' to finish): ").upper()
+    
+    if stock == 'DONE':
+        break
+
+    if stock not in stock_prices:
+        print("Stock not found. Try again.")
+        continue
+
+    quantity = input(f"Enter quantity for {stock}: ")
+    
+    if not quantity.isdigit():
+        print("Invalid quantity. Try again.")
+        continue
+
+    quantity = int(quantity)
+    portfolio[stock] = portfolio.get(stock, 0) + quantity
+
+print("\n🧾 Your Portfolio Summary:")
+for stock, qty in portfolio.items():
+    price = stock_prices[stock]
+    value = qty * price
+    total_value += value
+    print(f"{stock}: {qty} shares @ ${price} = ${value}")
+
+print(f"\n💰 Total Investment Value: ${total_value}")
+
+save = input("Do you want to save this to a file? (yes/no): ").lower()
+if save == "yes":
+    filename = "portfolio_summary.txt"
+    with open(filename, "w") as file:
+        file.write("Stock Portfolio Summary\n")
+        for stock, qty in portfolio.items():
+            price = stock_prices[stock]
+            value = qty * price
+            file.write(f"{stock}: {qty} shares @ ${price} = ${value}\n")
+        file.write(f"\nTotal Investment Value: ${total_value}")
+    print(f"✅ Saved to {filename}")
